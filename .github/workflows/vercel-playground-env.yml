@@ -19,6 +19,7 @@ concurrency:
 
 jobs:
   sync:
+    timeout-minutes: 10
     if: github.repository == 'BehindTheMusicTree/the-music-tree-brand'
     runs-on: ubuntu-latest
     permissions:
