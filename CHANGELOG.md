@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [12.16.0](https://github.com/BehindTheMusicTree/the-music-tree-brand/compare/v12.15.3...v12.16.0) (2026-12-10)
+
+
+### Features
+
+* **brand:** add prose typography role ([#83](https://github.com/BehindTheMusicTree/the-music-tree-brand/issues/83)) ([b7d98cb](https://github.com/BehindTheMusicTree/the-music-tree-brand/commit/b7d98cbcf5f2c3cc1644f552081ea9218a288702))
+
 ## [12.15.3](https://github.com/BehindTheMusicTree/the-music-tree-brand/compare/v12.15.2...v12.15.3) (2026-11-26)
 
 
