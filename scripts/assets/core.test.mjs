@@ -58,12 +58,21 @@ test('home-screen PNGs are opaque black squares with the mark inside the safe ar
     const pixel = (x, y) => [0, 1, 2].map(c => data[(y * size + x) * 3 + c]);
     assert.deepEqual(pixel(0, 0), [0, 0, 0]);
     assert.deepEqual(pixel(size - 1, size - 1), [0, 0, 0]);
-    let mark = 0;
+    let mark = 0, minX = size, minY = size, maxX = -1, maxY = -1;
     for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
       if (Math.hypot(x + 0.5 - size / 2, y + 0.5 - size / 2) > 0.4 * size) {
         assert.ok(pixel(x, y).every(v => v < 8), `pixel ${x},${y} outside the safe area`);
-      } else if (pixel(x, y).some(v => v > 40)) mark++;
+      } else if (pixel(x, y).some(v => v > 40)) {
+        mark++;
+        minX = Math.min(minX, x); maxX = Math.max(maxX, x);
+        minY = Math.min(minY, y); maxY = Math.max(maxY, y);
+      }
     }
     assert.ok(mark > size * size * 0.05, `mark too small at ${size}`);
+    const width = (maxX - minX + 1) / size, height = (maxY - minY + 1) / size;
+    assert.ok(width > 0.74 && width < 0.8, `mark width ${width} at ${size}`);
+    assert.ok(height > 0.74 && height < 0.8, `mark height ${height} at ${size}`);
+    assert.ok(Math.abs((minX + maxX + 1) / 2 / size - 0.5) < 0.01, `mark not centred horizontally at ${size}`);
+    assert.ok(Math.abs((minY + maxY + 1) / 2 / size - 0.5) < 0.01, `mark not centred vertically at ${size}`);
   }
 });
