@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [12.17.0](https://github.com/BehindTheMusicTree/the-music-tree-brand/compare/v12.16.0...v12.17.0) (2026-12-18)
+
+
+### Features
+
+* **brand:** add opaque black Grow home-screen icons ([#87](https://github.com/BehindTheMusicTree/the-music-tree-brand/issues/87)) ([d8f18a9](https://github.com/BehindTheMusicTree/the-music-tree-brand/commit/d8f18a9722ac4b917dcb4406fdddb8f30915c3c4))
+
 ## [12.16.0](https://github.com/BehindTheMusicTree/the-music-tree-brand/compare/v12.15.3...v12.16.0) (2026-12-10)
 
 
