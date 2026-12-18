@@ -102,6 +102,21 @@
           "size": 512
         },
         {
+          "path": "favicons/grow-the-music-tree/home-180.png",
+          "kind": "home-png",
+          "size": 180
+        },
+        {
+          "path": "favicons/grow-the-music-tree/home-192.png",
+          "kind": "home-png",
+          "size": 192
+        },
+        {
+          "path": "favicons/grow-the-music-tree/home-512.png",
+          "kind": "home-png",
+          "size": 512
+        },
+        {
           "path": "favicons/grow-the-music-tree/favicon.ico",
           "kind": "ico",
           "sizes": [
@@ -843,6 +858,27 @@
         "height": 512,
         "alpha": true
       }
+    },
+    {
+      "path": "favicons/grow-the-music-tree/home-180.png",
+      "role": "derived",
+      "maxBytes": 17195,
+      "budgetReason": "Grow mark centred at 78% on opaque black for iOS home-screen; budget includes 10% renderer headroom.",
+      "metadata": { "format": "png", "width": 180, "height": 180, "alpha": false }
+    },
+    {
+      "path": "favicons/grow-the-music-tree/home-192.png",
+      "role": "derived",
+      "maxBytes": 19192,
+      "budgetReason": "Grow mark centred at 78% on opaque black for Android and manifest use; budget includes 10% renderer headroom.",
+      "metadata": { "format": "png", "width": 192, "height": 192, "alpha": false }
+    },
+    {
+      "path": "favicons/grow-the-music-tree/home-512.png",
+      "role": "derived",
+      "maxBytes": 80622,
+      "budgetReason": "Grow mark centred at 78% on opaque black for manifest use; budget includes 10% renderer headroom.",
+      "metadata": { "format": "png", "width": 512, "height": 512, "alpha": false }
     },
     {
       "path": "favicons/hear-the-music-tree/apple-touch-icon.png",
