@@ -38,6 +38,8 @@ import faviconSvg from "@behindthemusictree/brand/favicons/behind-the-music-tree
 
 ## Sizes and format
 
+- **Home screen (Grow):** `home-180.png`, `home-192.png`, `home-512.png` are the full-colour mark centred at 78% on opaque `#000000`, for Apple touch and Android/manifest use. Browser favicons stay transparent.
+
 - **Favicon / PWA:** Prefer `favicon.svg` with `favicon.ico` fallback, plus PNG app icons at **180×180**, **192×192**, and **512×512** (minimum). Keep a **master** at **1024×1024** or **512×512** PNG (or SVG if vector) when exporting from design tools.
 
 Naming and repo-wide rules: [`docs/asset-naming.md`](../../docs/asset-naming.md). **Brand marks** (used in UI, not in this folder): [`src/marks/README.md`](../marks/README.md).

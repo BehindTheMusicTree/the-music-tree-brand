@@ -47,3 +47,23 @@ test('all approved families produce byte-identical successive generations', asyn
     for (const [name, data] of first) assert.ok(data.equals(second.get(name)), name);
   }
 });
+
+test('home-screen PNGs are opaque black squares with the mark inside the safe area', async () => {
+  const family = (await loadCatalog()).families.find(f => f.id === 'grow-the-music-tree');
+  const rendered = await renderFamily(family);
+  for (const size of [180, 192, 512]) {
+    const { data, info } = await sharp(rendered.get(`favicons/grow-the-music-tree/home-${size}.png`)).raw().toBuffer({ resolveWithObject: true });
+    assert.equal(info.width, size);
+    assert.equal(info.channels, 3);
+    const pixel = (x, y) => [0, 1, 2].map(c => data[(y * size + x) * 3 + c]);
+    assert.deepEqual(pixel(0, 0), [0, 0, 0]);
+    assert.deepEqual(pixel(size - 1, size - 1), [0, 0, 0]);
+    let mark = 0;
+    for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
+      if (Math.hypot(x + 0.5 - size / 2, y + 0.5 - size / 2) > 0.4 * size) {
+        assert.ok(pixel(x, y).every(v => v < 8), `pixel ${x},${y} outside the safe area`);
+      } else if (pixel(x, y).some(v => v > 40)) mark++;
+    }
+    assert.ok(mark > size * size * 0.05, `mark too small at ${size}`);
+  }
+});
