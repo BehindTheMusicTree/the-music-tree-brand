@@ -79,6 +79,10 @@ export async function renderFamily(family, base = assetRoot) {
       const mark = await sharp(source).resize(Math.round(output.size * 0.78), Math.round(output.size * 0.78), { fit: 'contain', background: '#00000000' }).png().toBuffer();
       result.set(output.path, await sharp({ create: { width: output.size, height: output.size, channels: 3, background: '#000000' } }).composite([{ input: mark, gravity: 'centre' }]).removeAlpha().png({ compressionLevel: 9, adaptiveFiltering: true }).toBuffer());
     }
+    else if (output.kind === 'og-png') {
+      const mark = await sharp(source).resize(output.markSize, output.markSize, { fit: 'contain', background: '#00000000' }).png().toBuffer();
+      result.set(output.path, await sharp({ create: { width: output.width, height: output.height, channels: 3, background: '#000000' } }).composite([{ input: mark, gravity: 'centre' }]).removeAlpha().png({ compressionLevel: 9, adaptiveFiltering: true }).toBuffer());
+    }
     else if (output.kind === 'ico') {
       const frames = await Promise.all(output.sizes.map(size => sharp(source).resize(size, size, { fit: 'contain', background: '#00000000' }).png().toBuffer()));
       result.set(output.path, await pngToIco(frames));

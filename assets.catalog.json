@@ -124,7 +124,14 @@
             32,
             48
           ]
-        }
+        },
+          {
+            "path": "banners/grow-the-music-tree/grow-the-music-tree-banner-og.png",
+            "kind": "og-png",
+            "width": 1200,
+            "height": 630,
+            "markSize": 490
+          }
       ]
     },
     {
@@ -820,6 +827,18 @@
           32,
           48
         ]
+      }
+    },
+    {
+      "path": "banners/grow-the-music-tree/grow-the-music-tree-banner-og.png",
+      "role": "derived",
+      "maxBytes": 115500,
+      "budgetReason": "Grow mark at 490 px centred on opaque black for 1200x630 link previews; budget includes 10% renderer headroom.",
+      "metadata": {
+        "format": "png",
+        "width": 1200,
+        "height": 630,
+        "alpha": false
       }
     },
     {
