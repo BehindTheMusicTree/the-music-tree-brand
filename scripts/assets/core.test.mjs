@@ -76,3 +76,26 @@ test('home-screen PNGs are opaque black squares with the mark inside the safe ar
     assert.ok(Math.abs((minY + maxY + 1) / 2 / size - 0.5) < 0.01, `mark not centred vertically at ${size}`);
   }
 });
+
+test('Grow social card is a 1200x630 opaque PNG whose centred square crop keeps the whole mark', async () => {
+  const family = (await loadCatalog()).families.find(f => f.id === 'grow-the-music-tree');
+  const rendered = await renderFamily(family);
+  const name = 'banners/grow-the-music-tree/grow-the-music-tree-banner-og.png';
+  const { data, info } = await sharp(rendered.get(name)).raw().toBuffer({ resolveWithObject: true });
+  assert.equal(info.width, 1200);
+  assert.equal(info.height, 630);
+  assert.equal(info.channels, 3);
+  const pixel = (x, y) => [0, 1, 2].map(c => data[(y * info.width + x) * 3 + c]);
+  assert.deepEqual(pixel(0, 0), [0, 0, 0]);
+  assert.deepEqual(pixel(1199, 629), [0, 0, 0]);
+  const crop = { left: 285, top: 0, width: 630, height: 630 };
+  const { data: c, info: ci } = await sharp(rendered.get(name)).extract(crop).raw().toBuffer({ resolveWithObject: true });
+  let minX = ci.width, minY = ci.height, maxX = -1, maxY = -1;
+  for (let y = 0; y < ci.height; y++) for (let x = 0; x < ci.width; x++) {
+    const o = (y * ci.width + x) * 3;
+    if (c[o] + c[o + 1] + c[o + 2] > 120) { minX = Math.min(minX, x); maxX = Math.max(maxX, x); minY = Math.min(minY, y); maxY = Math.max(maxY, y); }
+  }
+  assert.ok(maxX > minX + 300 && maxY > minY + 300, `no mark found in the crop (${minX},${minY}-${maxX},${maxY})`);
+  assert.ok(minX >= 70 && minY >= 70 && maxX <= ci.width - 71 && maxY <= ci.height - 71, `mark bounds ${minX},${minY}-${maxX},${maxY} crowd the crop edge`);
+  assert.ok(Math.abs((minX + maxX) / 2 - ci.width / 2) <= 3 && Math.abs((minY + maxY) / 2 - ci.height / 2) <= 3, `mark is off-centre (${minX},${minY}-${maxX},${maxY})`);
+});
