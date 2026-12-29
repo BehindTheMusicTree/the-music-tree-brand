@@ -245,7 +245,15 @@ Before submitting a Pull Request:
 
 ### 6. Releasing _(For Maintainers)_
 
-On pushes to `main`, `publish.yml` validates release intent using `.github/release-policy.json`. When a version increases, CI creates an annotated `vX.Y.Z` tag, verifies the exact tagged commit, and publishes the built package with npm provenance, using the repository variables mapped in the workflow for build-time values. It creates the GitHub Release after npm succeeds. On retry, an existing npm version is accepted only when its SHA-512 integrity matches the newly packed artifact. Use **Re-run failed jobs** to retry publication; never move a tag or bump again to repair a partial publication.
+On pushes to `main`, `publish.yml` validates release intent using `.github/release-policy.json`. When a version increases, it runs these steps:
+
+1. `tag` creates an annotated `vX.Y.Z` tag.
+2. `prepare` verifies the tagged commit, then builds and packs the package, using the repository and organization variables listed in the workflow's `build-env` for build-time values.
+3. `publish` publishes that archive to npm with provenance, using Trusted Publishing.
+4. `finalize` creates the GitHub Release only once npm serves that version with the same SHA-512 integrity (it waits up to 600 s).
+5. `release-please` then reconciles.
+
+Use **Re-run failed jobs** to retry publication: it reuses the archive built by `prepare`, and an existing npm version is accepted only when its integrity matches. If `finalize` timed out, rerun it once npm shows the version. Never move a tag or bump again to repair a partial publication.
 
 Release-please reconciles after successful publication and on ordinary pushes. It opens or updates a release pull request with the package version (`packages/brand/package.json`), the root changelog and the release manifest. That pull request squash-merges after the required checks pass. Keep the private workspace root at `0.0.0`. CI owns release tags.
 
