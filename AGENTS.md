@@ -2,7 +2,7 @@
 
 `@behindthemusictree/brand` supplies design tokens, marks, favicons and
 brand-identity components. Tokens live in `packages/brand/src/tokens/theme.css`;
-changes can affect `ui`, `app-kit-ui`, Grow and Hear. Generic UI primitives belong
+changes can affect `ui`, Grow and Hear. Generic UI primitives belong
 in the `ui` package.
 
 Follow `CONTRIBUTING.md` for branching, validation and releases. Branch from
